@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>METANIT.COM</title>
+    <meta charset="utf-8" />
+</head>
+<body>
+    <div id="message"></div>
+     <p>
+        Введите название рецепта: <br /> 
+        <input name="name" id="name" />
+    </p>
+     <!-- <p>
+        Введите возраст: <br /> 
+        <input name="userage" id="userage" type="number" />
+    </p> -->
+    <button onclick="send()">Отправить</button>
+<script>
+    async function send(){
+ 
+        // получаем введеное в поле имя и возраст
+        const name = document.getElementById("name").value;
+        <!-- const userage = document.getElementById("userage").value; -->
+ 
+        // отправляем запрос
+        const response = await fetch("https://prjgb.pythonanywhere.com/read_recipe/", {
+                method: "POST",
+                headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                    name: name,
+                    <!-- age: userage -->
+                })
+            });
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById("message").textContent = data.message;
+            }
+            else
+                console.log(response);
+    }
+</script>
+</body>
+</html>
